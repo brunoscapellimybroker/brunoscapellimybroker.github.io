@@ -180,3 +180,21 @@ footer { background: var(--ink); color: #e5ddca; padding-block: 1.35rem; }
 .flow-heading h2{font-size:clamp(2.65rem,5.5vw,5rem)}
 @media(max-width:50rem){.topbar nav{gap:.4rem}.topbar nav a{font-size:.82rem}.flow-price{justify-self:start}}
 @media(max-width:24rem){.topbar nav a{font-size:.72rem}.hero h1{font-size:clamp(2.65rem,12vw,3.05rem)}}
+
+.alternate-plan, .alternate-flow {
+  margin-top: clamp(3rem, 7vw, 6rem);
+  padding-top: clamp(2.2rem, 5vw, 4rem);
+  border-top: 1px solid var(--rule);
+}
+.alternate-plan-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  align-items: end;
+  gap: 1.25rem clamp(1.5rem, 4vw, 4rem);
+}
+.alternate-plan-heading h2 { font-size: clamp(3rem, 6vw, 5rem); }
+.alternate-flow h3 { font-size: clamp(2.55rem, 5vw, 4.65rem); }
+.alternate-plan-heading .text-link, .alternate-flow .text-link { display: inline-block; margin-top: .8rem; }
+@media (max-width: 50rem) {
+  .alternate-plan-heading { grid-template-columns: 1fr; }
+}
