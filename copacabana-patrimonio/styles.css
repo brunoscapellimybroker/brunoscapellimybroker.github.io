@@ -60,6 +60,26 @@ button[hidden] { display: none; }
 .actions:not(:empty) { margin-top: .85rem; }
 .property-details, .book-details { border: 1px solid var(--line); border-radius: 6px; background: #f8faf7; }
 summary { padding: .65rem .85rem; color: var(--green); font-weight: 720; cursor: pointer; }
+.property-details { border: 0; }
+.property-details summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  min-height: 50px;
+  padding: .7rem 1rem;
+  border-radius: 6px;
+  color: #fff;
+  background: var(--green);
+  list-style: none;
+}
+.property-details summary::-webkit-details-marker { display: none; }
+.property-details summary:hover { background: #225d4c; }
+.property-details .details-open, .property-details[open] .details-closed { display: none; }
+.property-details[open] .details-open { display: inline; }
+.details-icon { display: grid; place-items: center; width: 1.65rem; height: 1.65rem; border-radius: 50%; background: var(--accent); color: var(--ink); font-size: 1.15rem; }
+.details-icon::before { content: "+"; }
+.property-details[open] .details-icon::before { content: "−"; }
 .property-details dl { padding: 0 .85rem .65rem; margin: 0; }
 .property-details dl div { margin-block: .65rem; }
 .property-details dt { font-weight: 700; }
