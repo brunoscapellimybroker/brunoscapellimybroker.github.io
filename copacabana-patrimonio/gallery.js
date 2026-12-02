@@ -8,7 +8,7 @@ let current = 0;
 function show(index) {
   current = (index + photos.length) % photos.length;
   const photo = photos[current];
-  image.src = photo.dataset.photo;
+  image.src = photo.querySelector('img').src;
   image.alt = photo.dataset.caption;
   caption.textContent = photo.dataset.caption;
   position.textContent = `${current + 1} de ${photos.length}`;
@@ -16,9 +16,10 @@ function show(index) {
 
 if (typeof viewer.showModal === 'function') {
   document.querySelectorAll('[data-gallery]').forEach(gallery => {
-    const links = Array.from(gallery.querySelectorAll('[data-photo]'));
-    links.forEach((link, index) => link.addEventListener('click', () => {
-      photos = links;
+    const items = Array.from(gallery.querySelectorAll('[data-photo]'));
+    items.forEach((item, index) => item.addEventListener('click', event => {
+      event.preventDefault();
+      photos = items;
       show(index);
       viewer.showModal();
       document.querySelector('#close-viewer').focus();
