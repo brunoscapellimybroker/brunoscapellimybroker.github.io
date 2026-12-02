@@ -8,7 +8,7 @@ let current = 0;
 function show(index) {
   current = (index + photos.length) % photos.length;
   const photo = photos[current];
-  image.src = photo.href;
+  image.src = photo.dataset.photo;
   image.alt = photo.dataset.caption;
   caption.textContent = photo.dataset.caption;
   position.textContent = `${current + 1} de ${photos.length}`;
@@ -17,9 +17,7 @@ function show(index) {
 if (typeof viewer.showModal === 'function') {
   document.querySelectorAll('[data-gallery]').forEach(gallery => {
     const links = Array.from(gallery.querySelectorAll('[data-photo]'));
-    links.forEach((link, index) => link.addEventListener('click', event => {
-      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      event.preventDefault();
+    links.forEach((link, index) => link.addEventListener('click', () => {
       photos = links;
       show(index);
       viewer.showModal();
@@ -33,5 +31,24 @@ if (typeof viewer.showModal === 'function') {
   viewer.addEventListener('keydown', event => {
     if (event.key === 'ArrowLeft') show(current - 1);
     if (event.key === 'ArrowRight') show(current + 1);
+  });
+}
+
+const book = document.querySelector('.book-details');
+document.querySelector('a[href="#book-harbor"]').addEventListener('click', () => {
+  book.open = true;
+});
+
+const copyPhone = document.querySelector('#copy-phone');
+const copyStatus = document.querySelector('#copy-status');
+if (navigator.clipboard?.writeText) {
+  copyPhone.hidden = false;
+  copyPhone.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(document.querySelector('#phone').textContent);
+      copyStatus.textContent = 'Número copiado.';
+    } catch {
+      copyStatus.textContent = 'Selecione o número acima para copiar.';
+    }
   });
 }
